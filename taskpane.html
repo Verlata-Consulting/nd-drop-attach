@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ND Drop v2</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<script src="launchevent.js"></script>
+<style>
+ body{font-family:Segoe UI,Arial,sans-serif;font-size:12px;margin:8px;color:#222}
+ h3{margin:10px 0 4px;color:#0a5eb8}
+ label{display:block;margin-top:6px;font-weight:600}
+ input[type=text],input[type=password]{width:100%;box-sizing:border-box;padding:4px}
+ button{margin:6px 4px 0 0}
+ #log{background:#111;color:#9f9;padding:6px;height:260px;overflow:auto;white-space:pre-wrap;font-family:Consolas,monospace;font-size:11px}
+ #env{background:#f4f4f4;padding:6px;white-space:pre-wrap;font-size:11px}
+ .warn{color:#a00}
+</style></head>
+<body>
+<h3>1. Test settings</h3>
+<label for="host">API host</label>
+<input type="text" id="host" placeholder="Same host that worked in Step 9, e.g. https://au.netdocuments.com">
+<label for="token">Access token <span class="warn">(test only – expires)</span></label>
+<input type="password" id="token" placeholder="Paste token (without 'Bearer ')">
+<label><input type="checkbox" id="roam"> Also save to roaming settings (only if classic Outlook's background handler can't see the token)</label>
+<button type="button" id="save">Save</button><button type="button" id="clearTok">Clear token</button>
+<div id="saveMsg"></div>
+
+<h3>2. Manual checks</h3>
+<label for="docid">Document ID</label>
+<input type="text" id="docid" placeholder="e.g. 3518-9771-5285">
+<button type="button" id="testDl">Test download</button>
+<button type="button" id="procNow">Process this email now</button>
+
+<h3>3. Log (pane + background handler)</h3>
+<button type="button" id="refresh">Refresh log</button><button type="button" id="copy">Copy log</button><button type="button" id="clearLog">Clear log</button>
+<div id="log"></div>
+<h3>Environment</h3>
+<div id="env">Loading…</div>
+<script>
+var $ = function (id) { return document.getElementById(id); };
+function showLog() {
+  NDV2.getItemLocal('ndv2_log').then(function (raw) {
+    var arr = []; try { arr = JSON.parse(raw || '[]'); } catch (e) {}
+    $('log').textContent = arr.join('\n'); $('log').scrollTop = $('log').scrollHeight;
+  });
+}
+Office.onReady(function (info) {
+  var d = Office.context.diagnostics || {}, env = [];
+  env.push('Host: ' + info.host + ' | Platform: ' + info.platform + ' | ' + d.hostName + ' ' + d.hostVersion);
+  ['1.8', '1.10', '1.12', '1.13', '1.14', '1.15'].forEach(function (v) { env.push('Mailbox ' + v + ': ' + Office.context.requirements.isSetSupported('Mailbox', v)); });
+  env.push('OfficeRuntime.storage: ' + (typeof OfficeRuntime !== 'undefined' && !!OfficeRuntime.storage));
+  $('env').textContent = env.join('\n');
+  NDV2.getItem('ndv2_host').then(function (h) { if (h) $('host').value = h; });
+  NDV2.getItem('ndv2_token').then(function (t) { $('saveMsg').textContent = t ? 'A token is saved.' : 'No token saved.'; });
+  showLog();
+  setInterval(showLog, 3000);
+});
+$('save').addEventListener('click', function () {
+  var h = $('host').value.trim().replace(/\/+$/, ''), t = $('token').value.trim().replace(/^Bearer\s+/i, '');
+  if (!/^https:\/\//.test(h)) { $('saveMsg').textContent = 'Host must start with https://'; return; }
+  var ps = [NDV2.setItem('ndv2_host', h, $('roam').checked)];
+  if (t) ps.push(NDV2.setItem('ndv2_token', t, $('roam').checked));
+  Promise.all(ps).then(function () { $('token').value = ''; $('saveMsg').textContent = 'Saved' + (t ? ' (token stored)' : '') + '.'; NDV2.log('pane: settings saved (roaming=' + $('roam').checked + ')'); });
+});
+$('clearTok').addEventListener('click', function () {
+  NDV2.removeEverywhere('ndv2_token').then(function () { $('saveMsg').textContent = 'Token cleared everywhere.'; NDV2.log('pane: token cleared'); });
+});
+$('testDl').addEventListener('click', function () {
+  var id = $('docid').value.trim();
+  if (!/^\d{4}-\d{4}-\d{4}$/.test(id)) { NDV2.log('pane: invalid document ID'); return; }
+  Promise.all([NDV2.getItem('ndv2_host'), NDV2.getItem('ndv2_token')]).then(function (s) {
+    if (!s[0] || !s[1]) { NDV2.log('pane: save host and token first'); return; }
+    NDV2.log('pane: test download ' + id);
+    return NDV2.fetchDoc(s[0], s[1], id).then(function (d) { NDV2.log('pane: OK – ' + d.name + ', ' + d.bytes + ' bytes'); });
+  }).catch(function (e) { NDV2.log('pane: ERROR ' + e.message); }).then(showLog);
+});
+$('procNow').addEventListener('click', function () {
+  NDV2.processItem(Office.context.mailbox.item, null, 'manual').then(showLog);
+});
+$('refresh').addEventListener('click', showLog);
+$('clearLog').addEventListener('click', function () { NDV2.setLocal('ndv2_log', '[]').then(showLog); });
+$('copy').addEventListener('click', function () {
+  var ta = document.createElement('textarea'); ta.value = $('env').textContent + '\n\n' + $('log').textContent;
+  document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta);
+});
+</script>
+</body></html>

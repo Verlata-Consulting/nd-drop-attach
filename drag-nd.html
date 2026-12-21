@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>ND Drop v2 – drag source</title>
+<style>
+ body{font-family:Segoe UI,Arial,sans-serif;margin:20px;max-width:760px;color:#222}
+ input{width:100%;padding:6px;box-sizing:border-box}
+ #drag{margin-top:14px;display:inline-block;padding:10px 14px;border:2px solid #0a5eb8;border-radius:6px;background:#f5f9ff;cursor:grab;user-select:none}
+ #log{background:#111;color:#9f9;padding:8px;height:160px;overflow:auto;white-space:pre-wrap;font-family:Consolas,monospace;font-size:11px;margin-top:14px}
+ small{color:#666}
+</style></head>
+<body>
+<h2>ND Drop v2 – drag source (simulates the Chrome extension)</h2>
+<label for="ids"><b>Real NetDocuments document IDs</b> (comma-separated, dummy documents only)</label>
+<input id="ids" placeholder="3518-9771-5285, 3481-3968-4437">
+<p><small>The drag carries an embedded placeholder image whose alt text is <code>ND:&lt;ids&gt;</code>. Outlook stores it as an inline attachment, which triggers the add-in.</small></p>
+<div id="drag" draggable="true">⇩ Drag me onto the email body</div>
+<div id="log"></div>
+<script>
+var logEl = document.getElementById('log');
+function log(m) { logEl.textContent += '[' + new Date().toISOString().substr(11, 12) + '] ' + m + '\n'; logEl.scrollTop = logEl.scrollHeight; }
+function placeholder(n) {
+  var c = document.createElement('canvas'); c.width = 260; c.height = 22;
+  var x = c.getContext('2d'); x.fillStyle = '#e8f1fb'; x.fillRect(0, 0, 260, 22);
+  x.strokeStyle = '#0a5eb8'; x.strokeRect(0.5, 0.5, 259, 21);
+  x.fillStyle = '#0a5eb8'; x.font = '12px Segoe UI, Arial'; x.fillText('Attaching ' + n + ' document(s) from NetDocuments…', 8, 15);
+  return c.toDataURL('image/png');
+}
+document.getElementById('drag').addEventListener('dragstart', function (e) {
+  var ids = (document.getElementById('ids').value.match(/\d{4}-\d{4}-\d{4}/g) || []);
+  if (!ids.length) { log('Enter at least one document ID first'); e.preventDefault(); return; }
+  var html = '<img src="' + placeholder(ids.length) + '" alt="ND:' + ids.join(',') + '" width="260" height="22">';
+  e.dataTransfer.effectAllowed = 'copy';
+  e.dataTransfer.setData('text/html', html);
+  log('dragstart – IDs: ' + ids.join(', '));
+});
+document.getElementById('drag').addEventListener('dragend', function (e) { log('dragend – dropEffect=' + e.dataTransfer.dropEffect); });
+</script>
+</body></html>
