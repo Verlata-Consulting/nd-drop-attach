@@ -1,29 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
-           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
-           xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides/1.0"
-           xsi:type="MailApp">
+<OfficeApp
+  xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+  xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides/1.0"
+  xsi:type="MailApp">
+
   <Id>b7d3e1a4-52c9-4f0e-9a6b-2c8e7d41f905</Id>
   <Version>2.0.0.0</Version>
   <ProviderName>Verlata Consulting</ProviderName>
   <DefaultLocale>en-US</DefaultLocale>
   <DisplayName DefaultValue="ND Drop v2"/>
-  <Description DefaultValue="Test add-in: turns NetDocuments drag-and-drop markers into real attachments."/>
+  <Description DefaultValue="Test add-in for NetDocuments drag-and-drop attachments."/>
+
   <IconUrl DefaultValue="https://verlata-consulting.github.io/nd-drop-attach/icon-64.png"/>
   <HighResolutionIconUrl DefaultValue="https://verlata-consulting.github.io/nd-drop-attach/icon-128.png"/>
   <SupportUrl DefaultValue="https://verlata-consulting.github.io/nd-drop-attach/drag-nd.html"/>
+
   <AppDomains>
-    <AppDomain>https://ve1ance.github.io</AppDomain>
+    <AppDomain>https://verlata-consulting.github.io</AppDomain>
   </AppDomains>
+
   <Hosts>
     <Host Name="Mailbox"/>
   </Hosts>
+
   <Requirements>
     <Sets>
       <Set Name="Mailbox" MinVersion="1.1"/>
     </Sets>
   </Requirements>
+
   <FormSettings>
     <Form xsi:type="ItemEdit">
       <DesktopSettings>
@@ -31,122 +38,188 @@
       </DesktopSettings>
     </Form>
   </FormSettings>
+
   <Permissions>ReadWriteItem</Permissions>
+
   <Rule xsi:type="RuleCollection" Mode="Or">
     <Rule xsi:type="ItemIs" ItemType="Message" FormType="Edit"/>
   </Rule>
+
   <DisableEntityHighlighting>false</DisableEntityHighlighting>
-  <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides" xsi:type="VersionOverridesV1_0">
+
+  <VersionOverrides
+    xmlns="http://schemas.microsoft.com/office/mailappversionoverrides"
+    xsi:type="VersionOverridesV1_0">
+
+    <Requirements>
+      <bt:Sets DefaultMinVersion="1.3">
+        <bt:Set Name="Mailbox"/>
+      </bt:Sets>
+    </Requirements>
+
+    <Hosts>
+      <Host xsi:type="MailHost">
+        <DesktopFormFactor>
+
+          <ExtensionPoint xsi:type="MessageComposeCommandSurface">
+            <OfficeTab id="TabDefault">
+              <Group id="ndV2Group">
+                <Label resid="GroupLabel"/>
+
+                <Control xsi:type="Button" id="ndV2Button">
+                  <Label resid="ButtonLabel"/>
+
+                  <Supertip>
+                    <Title resid="ButtonLabel"/>
+                    <Description resid="ButtonTip"/>
+                  </Supertip>
+
+                  <Icon>
+                    <bt:Image size="16" resid="Icon16"/>
+                    <bt:Image size="32" resid="Icon32"/>
+                    <bt:Image size="80" resid="Icon80"/>
+                  </Icon>
+
+                  <Action xsi:type="ShowTaskpane">
+                    <SourceLocation resid="TaskpaneUrl"/>
+                  </Action>
+                </Control>
+
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon16"
+          DefaultValue="https://verlata-consulting.github.io/nd-drop-attach/icon-16.png"/>
+        <bt:Image id="Icon32"
+          DefaultValue="https://verlata-consulting.github.io/nd-drop-attach/icon-32.png"/>
+        <bt:Image id="Icon80"
+          DefaultValue="https://verlata-consulting.github.io/nd-drop-attach/icon-80.png"/>
+      </bt:Images>
+
+      <bt:Urls>
+        <bt:Url id="TaskpaneUrl"
+          DefaultValue="https://verlata-consulting.github.io/nd-drop-attach/taskpane.html"/>
+      </bt:Urls>
+
+      <bt:ShortStrings>
+        <bt:String id="GroupLabel" DefaultValue="ND Drop v2"/>
+        <bt:String id="ButtonLabel" DefaultValue="ND Drop v2"/>
+      </bt:ShortStrings>
+
+      <bt:LongStrings>
+        <bt:String id="ButtonTip"
+          DefaultValue="Settings and diagnostics for NetDocuments drag-and-drop attachments."/>
+      </bt:LongStrings>
+    </Resources>
+
+    <VersionOverrides
+      xmlns="http://schemas.microsoft.com/office/mailappversionoverrides/1.1"
+      xsi:type="VersionOverridesV1_1">
+
       <Requirements>
         <bt:Sets DefaultMinVersion="1.3">
           <bt:Set Name="Mailbox"/>
         </bt:Sets>
       </Requirements>
+
       <Hosts>
         <Host xsi:type="MailHost">
-          <DesktopFormFactor>
-            <ExtensionPoint xsi:type="MessageComposeCommandSurface">
-              <OfficeTab id="TabDefault">
-                <Group id="ndV2Group">
-                  <Label resid="GroupLabel"/>
-                  <Control xsi:type="Button" id="ndV2Button">
-                    <Label resid="ButtonLabel"/>
-                    <Supertip><Title resid="ButtonLabel"/><Description resid="ButtonTip"/></Supertip>
-                    <Icon>
-                      <bt:Image size="16" resid="Icon16"/>
-                      <bt:Image size="32" resid="Icon32"/>
-                      <bt:Image size="80" resid="Icon80"/>
-                    </Icon>
-                    <Action xsi:type="ShowTaskpane">
-                      <SourceLocation resid="TaskpaneUrl"/>
-                    </Action>
-                  </Control>
-                </Group>
-              </OfficeTab>
-            </ExtensionPoint>
-          </DesktopFormFactor>
-        </Host>
-      </Hosts>
-      <Resources>
-        <bt:Images>
-          <bt:Image id="Icon16" DefaultValue="https://verlata-consulting.github.io/nd-drop-attach/icon-16.png"/>
-          <bt:Image id="Icon32" DefaultValue="https://verlata-consulting.github.io/nd-drop-attach/icon-32.png"/>
-          <bt:Image id="Icon80" DefaultValue="https://verlata-consulting.github.io/nd-drop-attach/icon-80.png"/>
-        </bt:Images>
-        <bt:Urls>
-          <bt:Url id="TaskpaneUrl" DefaultValue="https://verlata-consulting.github.io/nd-drop-attach/taskpane.html"/>
-        </bt:Urls>
-        <bt:ShortStrings>
-          <bt:String id="GroupLabel" DefaultValue="ND Drop v2"/>
-          <bt:String id="ButtonLabel" DefaultValue="ND Drop v2"/>
-        </bt:ShortStrings>
-        <bt:LongStrings>
-          <bt:String id="ButtonTip" DefaultValue="Settings and diagnostics for NetDocuments drag-and-drop attachments."/>
-        </bt:LongStrings>
-      </Resources>
-    <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides/1.1" xsi:type="VersionOverridesV1_1">
-      <Requirements>
-        <bt:Sets DefaultMinVersion="1.3">
-          <bt:Set Name="Mailbox"/>
-        </bt:Sets>
-      </Requirements>
-      <Hosts>
-        <Host xsi:type="MailHost">
+
           <Runtimes>
             <Runtime resid="WebViewRuntime.Url">
               <Override type="javascript" resid="JSRuntime.Url"/>
             </Runtime>
           </Runtimes>
+
           <DesktopFormFactor>
+
             <ExtensionPoint xsi:type="MessageComposeCommandSurface">
               <OfficeTab id="TabDefault">
                 <Group id="ndV2Group">
                   <Label resid="GroupLabel"/>
+
                   <Control xsi:type="Button" id="ndV2Button">
                     <Label resid="ButtonLabel"/>
-                    <Supertip><Title resid="ButtonLabel"/><Description resid="ButtonTip"/></Supertip>
+
+                    <Supertip>
+                      <Title resid="ButtonLabel"/>
+                      <Description resid="ButtonTip"/>
+                    </Supertip>
+
                     <Icon>
                       <bt:Image size="16" resid="Icon16"/>
                       <bt:Image size="32" resid="Icon32"/>
                       <bt:Image size="80" resid="Icon80"/>
                     </Icon>
+
                     <Action xsi:type="ShowTaskpane">
                       <SourceLocation resid="TaskpaneUrl"/>
                       <SupportsPinning>true</SupportsPinning>
                     </Action>
                   </Control>
+
                 </Group>
               </OfficeTab>
             </ExtensionPoint>
+
             <ExtensionPoint xsi:type="LaunchEvent">
               <LaunchEvents>
-                <LaunchEvent Type="OnNewMessageCompose" FunctionName="onNewMessageComposeHandler"/>
-                <LaunchEvent Type="OnMessageAttachmentsChanged" FunctionName="onMessageAttachmentsChangedHandler"/>
+                <LaunchEvent
+                  Type="OnNewMessageCompose"
+                  FunctionName="onNewMessageComposeHandler"/>
+
+                <LaunchEvent
+                  Type="OnMessageAttachmentsChanged"
+                  FunctionName="onMessageAttachmentsChangedHandler"/>
               </LaunchEvents>
+
               <SourceLocation resid="WebViewRuntime.Url"/>
             </ExtensionPoint>
+
           </DesktopFormFactor>
         </Host>
       </Hosts>
+
       <Resources>
         <bt:Images>
-          <bt:Image id="Icon16" DefaultValue="https://verlata-consulting.github.io/nd-drop-attach/icon-16.png"/>
-          <bt:Image id="Icon32" DefaultValue="https://verlata-consulting.github.io/nd-drop-attach/icon-32.png"/>
-          <bt:Image id="Icon80" DefaultValue="https://verlata-consulting.github.io/nd-drop-attach/icon-80.png"/>
+          <bt:Image id="Icon16"
+            DefaultValue="https://verlata-consulting.github.io/nd-drop-attach/icon-16.png"/>
+          <bt:Image id="Icon32"
+            DefaultValue="https://verlata-consulting.github.io/nd-drop-attach/icon-32.png"/>
+          <bt:Image id="Icon80"
+            DefaultValue="https://verlata-consulting.github.io/nd-drop-attach/icon-80.png"/>
         </bt:Images>
+
         <bt:Urls>
-          <bt:Url id="TaskpaneUrl" DefaultValue="https://verlata-consulting.github.io/nd-drop-attach/taskpane.html"/>
-          <bt:Url id="WebViewRuntime.Url" DefaultValue="https://verlata-consulting.github.io/nd-drop-attach/commands.html"/>
-          <bt:Url id="JSRuntime.Url" DefaultValue="https://verlata-consulting.github.io/nd-drop-attach/launchevent.js"/>
+          <bt:Url id="TaskpaneUrl"
+            DefaultValue="https://verlata-consulting.github.io/nd-drop-attach/taskpane.html"/>
+
+          <bt:Url id="WebViewRuntime.Url"
+            DefaultValue="https://verlata-consulting.github.io/nd-drop-attach/commands.html"/>
+
+          <bt:Url id="JSRuntime.Url"
+            DefaultValue="https://verlata-consulting.github.io/nd-drop-attach/launchevent.js"/>
         </bt:Urls>
+
         <bt:ShortStrings>
           <bt:String id="GroupLabel" DefaultValue="ND Drop v2"/>
           <bt:String id="ButtonLabel" DefaultValue="ND Drop v2"/>
         </bt:ShortStrings>
+
         <bt:LongStrings>
-          <bt:String id="ButtonTip" DefaultValue="Settings and diagnostics for NetDocuments drag-and-drop attachments."/>
+          <bt:String id="ButtonTip"
+            DefaultValue="Settings and diagnostics for NetDocuments drag-and-drop attachments."/>
         </bt:LongStrings>
       </Resources>
+
     </VersionOverrides>
   </VersionOverrides>
+
 </OfficeApp>
