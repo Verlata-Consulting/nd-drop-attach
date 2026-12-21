@@ -11,40 +11,12 @@ var NDV2 = (function () {
     'message/rfc822': 'eml', 'application/vnd.ms-outlook': 'msg', 'text/plain': 'txt'
   };
 
-  /* ---------- storage (OfficeRuntime.storage → localStorage → roaming) ---------- */
-  function hasORS() { return typeof OfficeRuntime !== 'undefined' && OfficeRuntime.storage; }
-  function hasLS() { try { return typeof localStorage !== 'undefined' && localStorage; } catch (e) { return false; } }
-  function getItem(k) {
-    var p = hasORS() ? OfficeRuntime.storage.getItem(k).catch(function () { return null; }) : Promise.resolve(null);
-    return p.then(function (v) {
-      if (v) return v;
-      if (hasLS()) { var l = localStorage.getItem(k); if (l) return l; }
-      try { var r = Office.context.roamingSettings.get(k); if (r) return r; } catch (e) {}
-      return null;
-    });
-  }
-  function setItem(k, v, roam) {
-    var ps = [];
-    if (hasORS()) ps.push(OfficeRuntime.storage.setItem(k, v).catch(function () {}));
-    if (hasLS()) { try { localStorage.setItem(k, v); } catch (e) {} }
-    if (roam) {
-      ps.push(new Promise(function (res) {
-        try { Office.context.roamingSettings.set(k, v); Office.context.roamingSettings.saveAsync(function () { res(); }); }
-        catch (e) { res(); }
-      }));
-    }
-    return Promise.all(ps);
-  }
-  function removeEverywhere(k) {
-    var ps = [];
-    if (hasORS()) ps.push(OfficeRuntime.storage.removeItem(k).catch(function () {}));
-    if (hasLS()) { try { localStorage.removeItem(k); } catch (e) {} }
-    ps.push(new Promise(function (res) {
-      try { Office.context.roamingSettings.remove(k); Office.context.roamingSettings.saveAsync(function () { res(); }); }
-      catch (e) { res(); }
-    }));
-    return Promise.all(ps);
-  }
+  /* Settings: OfficeRuntime.storage only. No localStorage or roaming fallback. */
+  function hasORS() { return typeof OfficeRuntime !== 'undefined' && !!OfficeRuntime.storage; }
+  function requireStorage() { return hasORS() ? Promise.resolve(OfficeRuntime.storage) : Promise.reject(new Error('OfficeRuntime.storage unavailable')); }
+  function getItem(k) { return requireStorage().then(function (st) { return st.getItem(k); }); }
+  function setItem(k,v) { return requireStorage().then(function (st) { return st.setItem(k,v); }); }
+  function removeEverywhere(k) { return requireStorage().then(function (st) { return st.removeItem(k); }); }
 
   /* ---------- log (persisted so the pane can show what the background handler did) ---------- */
   var logChain = Promise.resolve();

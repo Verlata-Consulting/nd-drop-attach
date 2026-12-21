@@ -19,7 +19,6 @@
 <input type="text" id="host" placeholder="Same host that worked in Step 9, e.g. https://au.netdocuments.com">
 <label for="token">Access token <span class="warn">(test only – expires)</span></label>
 <input type="password" id="token" placeholder="Paste token (without 'Bearer ')">
-<label><input type="checkbox" id="roam"> Also save to roaming settings (only if classic Outlook's background handler can't see the token)</label>
 <button type="button" id="save">Save</button><button type="button" id="clearTok">Clear token</button>
 <div id="saveMsg"></div>
 
@@ -49,19 +48,19 @@ Office.onReady(function (info) {
   env.push('OfficeRuntime.storage: ' + (typeof OfficeRuntime !== 'undefined' && !!OfficeRuntime.storage));
   $('env').textContent = env.join('\n');
   NDV2.getItem('ndv2_host').then(function (h) { if (h) $('host').value = h; });
-  NDV2.getItem('ndv2_token').then(function (t) { $('saveMsg').textContent = t ? 'A token is saved.' : 'No token saved.'; });
+  NDV2.getItem('ndv2_token').then(function (t) { $('saveMsg').textContent = t ? 'A token is saved.' : 'No token saved.'; }).catch(function(e) { $('saveMsg').textContent = 'Storage unavailable: ' + e.message; });
   showLog();
   setInterval(showLog, 3000);
 });
 $('save').addEventListener('click', function () {
   var h = $('host').value.trim().replace(/\/+$/, ''), t = $('token').value.trim().replace(/^Bearer\s+/i, '');
   if (!/^https:\/\//.test(h)) { $('saveMsg').textContent = 'Host must start with https://'; return; }
-  var ps = [NDV2.setItem('ndv2_host', h, $('roam').checked)];
-  if (t) ps.push(NDV2.setItem('ndv2_token', t, $('roam').checked));
-  Promise.all(ps).then(function () { $('token').value = ''; $('saveMsg').textContent = 'Saved' + (t ? ' (token stored)' : '') + '.'; NDV2.log('pane: settings saved (roaming=' + $('roam').checked + ')'); });
+  var ps = [NDV2.setItem('ndv2_host', h)];
+  if (t) ps.push(NDV2.setItem('ndv2_token', t));
+  Promise.all(ps).then(function () { $('token').value = ''; $('saveMsg').textContent = 'Saved' + (t ? ' (token stored)' : '') + '.'; NDV2.log('pane: settings saved'); }).catch(function(e) { $('saveMsg').textContent = 'Save failed: ' + e.message; });
 });
 $('clearTok').addEventListener('click', function () {
-  NDV2.removeEverywhere('ndv2_token').then(function () { $('saveMsg').textContent = 'Token cleared everywhere.'; NDV2.log('pane: token cleared'); });
+  NDV2.removeEverywhere('ndv2_token').then(function () { $('saveMsg').textContent = 'Token cleared from OfficeRuntime.storage.'; NDV2.log('pane: token cleared'); }).catch(function(e) { $('saveMsg').textContent = 'Clear failed: ' + e.message; });
 });
 $('testDl').addEventListener('click', function () {
   var id = $('docid').value.trim();
