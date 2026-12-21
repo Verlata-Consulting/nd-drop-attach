@@ -10,9 +10,9 @@
   <DefaultLocale>en-US</DefaultLocale>
   <DisplayName DefaultValue="ND Drop v2"/>
   <Description DefaultValue="Test add-in: turns NetDocuments drag-and-drop markers into real attachments."/>
-  <IconUrl DefaultValue="https://ve1ance.github.io/nd-drop-test/icon-64.png"/>
-  <HighResolutionIconUrl DefaultValue="https://ve1ance.github.io/nd-drop-test/icon-128.png"/>
-  <SupportUrl DefaultValue="https://ve1ance.github.io/nd-drop-test/v2/drag-nd.html"/>
+  <IconUrl DefaultValue="https://verlata-consulting.github.io/nd-drop-attach/icon-64.png"/>
+  <HighResolutionIconUrl DefaultValue="https://verlata-consulting.github.io/nd-drop-attach/icon-128.png"/>
+  <SupportUrl DefaultValue="https://verlata-consulting.github.io/nd-drop-attach/drag-nd.html"/>
   <AppDomains>
     <AppDomain>https://ve1ance.github.io</AppDomain>
   </AppDomains>
@@ -27,7 +27,7 @@
   <FormSettings>
     <Form xsi:type="ItemEdit">
       <DesktopSettings>
-        <SourceLocation DefaultValue="https://ve1ance.github.io/nd-drop-test/v2/taskpane.html"/>
+        <SourceLocation DefaultValue="https://verlata-consulting.github.io/nd-drop-attach/taskpane.html"/>
       </DesktopSettings>
     </Form>
   </FormSettings>
@@ -69,12 +69,12 @@
       </Hosts>
       <Resources>
         <bt:Images>
-          <bt:Image id="Icon16" DefaultValue="https://ve1ance.github.io/nd-drop-test/icon-16.png"/>
-          <bt:Image id="Icon32" DefaultValue="https://ve1ance.github.io/nd-drop-test/icon-32.png"/>
-          <bt:Image id="Icon80" DefaultValue="https://ve1ance.github.io/nd-drop-test/icon-80.png"/>
+          <bt:Image id="Icon16" DefaultValue="https://verlata-consulting.github.io/nd-drop-attach/icon-16.png"/>
+          <bt:Image id="Icon32" DefaultValue="https://verlata-consulting.github.io/nd-drop-attach/icon-32.png"/>
+          <bt:Image id="Icon80" DefaultValue="https://verlata-consulting.github.io/nd-drop-attach/icon-80.png"/>
         </bt:Images>
         <bt:Urls>
-          <bt:Url id="TaskpaneUrl" DefaultValue="https://ve1ance.github.io/nd-drop-test/v2/taskpane.html"/>
+          <bt:Url id="TaskpaneUrl" DefaultValue="https://verlata-consulting.github.io/nd-drop-attach/taskpane.html"/>
         </bt:Urls>
         <bt:ShortStrings>
           <bt:String id="GroupLabel" DefaultValue="ND Drop v2"/>
@@ -130,14 +130,14 @@
       </Hosts>
       <Resources>
         <bt:Images>
-          <bt:Image id="Icon16" DefaultValue="https://ve1ance.github.io/nd-drop-test/icon-16.png"/>
-          <bt:Image id="Icon32" DefaultValue="https://ve1ance.github.io/nd-drop-test/icon-32.png"/>
-          <bt:Image id="Icon80" DefaultValue="https://ve1ance.github.io/nd-drop-test/icon-80.png"/>
+          <bt:Image id="Icon16" DefaultValue="https://verlata-consulting.github.io/nd-drop-attach/icon-16.png"/>
+          <bt:Image id="Icon32" DefaultValue="https://verlata-consulting.github.io/nd-drop-attach/icon-32.png"/>
+          <bt:Image id="Icon80" DefaultValue="https://verlata-consulting.github.io/nd-drop-attach/icon-80.png"/>
         </bt:Images>
         <bt:Urls>
-          <bt:Url id="TaskpaneUrl" DefaultValue="https://ve1ance.github.io/nd-drop-test/v2/taskpane.html"/>
-          <bt:Url id="WebViewRuntime.Url" DefaultValue="https://ve1ance.github.io/nd-drop-test/v2/commands.html"/>
-          <bt:Url id="JSRuntime.Url" DefaultValue="https://ve1ance.github.io/nd-drop-test/v2/launchevent.js"/>
+          <bt:Url id="TaskpaneUrl" DefaultValue="https://verlata-consulting.github.io/nd-drop-attach/taskpane.html"/>
+          <bt:Url id="WebViewRuntime.Url" DefaultValue="https://verlata-consulting.github.io/nd-drop-attach/commands.html"/>
+          <bt:Url id="JSRuntime.Url" DefaultValue="https://verlata-consulting.github.io/nd-drop-attach/launchevent.js"/>
         </bt:Urls>
         <bt:ShortStrings>
           <bt:String id="GroupLabel" DefaultValue="ND Drop v2"/>
